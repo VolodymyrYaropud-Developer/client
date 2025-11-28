@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  background-color: #f8f9fa; /* Light grey background */
+  color: #333;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+
+    h1 {
+      font-size: 2rem;
+      margin: 0;
+      color: #2c3e50;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+
+      button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+        &:first-child { // Language button
+          background-color: white;
+          color: #333;
+          border: 1px solid #ddd;
+          &:hover { background-color: #f1f1f1; }
+        }
+
+        &.btn-add { // Add Note button
+          background-color: #007bff;
+          color: white;
+          &:hover { background-color: #0069d9; transform: translateY(-1px); }
+        }
+      }
+    }
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+
+    .note-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(0,0,0,0.05);
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+
+      h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.25rem;
+        color: #2c3e50;
+      }
+
+      p {
+        color: #666;
+        line-height: 1.5;
+        flex-grow: 1;
+        margin-bottom: 20px;
+        white-space: pre-wrap;
+      }
+
+      .card-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        border-top: 1px solid #f1f1f1;
+        padding-top: 15px;
+
+        button {
+          padding: 6px 12px;
+          border: none;
+          background: transparent;
+          cursor: pointer;
+          font-size: 0.9rem;
+          border-radius: 4px;
+
+          &:first-child { // Edit
+            color: #007bff;
+            background-color: #e7f5ff;
+            &:hover { background-color: #d0ebff; }
+          }
+
+          &.delete-btn {
+            color: #dc3545;
+            background-color: #fff5f5;
+            &:hover { background-color: #ffe3e3; }
+          }
+        }
+      }
+    }
+  }
+}
